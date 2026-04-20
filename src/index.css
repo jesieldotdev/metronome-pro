@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gold: #e8a020;
+    --gold-dim: rgba(232, 160, 32, 0.35);
+    --gold-muted: rgba(232, 160, 32, 0.12);
+    --bg: #0b0a08;
+    --surface: #161410;
+    --surface-2: #1e1c18;
+    --rim: #2d2820;
+    --rim-2: #3d3528;
+    --ink: #f0ebe0;
+    --ink-2: #c8bfaa;
+    --fade: #695e4a;
+    --danger: #e05040;
+    --danger-bg: #2a1010;
+    --danger-rim: #5a1818;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  input[type="text"],
+  input[type="number"] {
+    user-select: text;
+  }
+  body {
+    overscroll-behavior: none;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+  #root {
+    min-height: 100svh;
+  }
+  input:focus-visible,
+  select:focus-visible {
+    outline: none;
+    border-color: var(--gold) !important;
+  }
+}
+
+@layer utilities {
+  .beat-dot-pulse {
+    animation: beat-dot 0.15s ease-out forwards;
+  }
+  @keyframes beat-dot {
+    0%   { transform: scale(1); opacity: 1; }
+    35%  { transform: scale(1.9); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .beat-dot-pulse-accent {
+    animation: beat-dot-accent 0.15s ease-out forwards;
+  }
+  @keyframes beat-dot-accent {
+    0%   { transform: scale(1); box-shadow: none; }
+    35%  { transform: scale(1.6); box-shadow: 0 0 16px var(--gold-dim); }
+    100% { transform: scale(1); box-shadow: none; }
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 32px var(--gold-dim), 0 0 64px var(--gold-muted);
+  }
+  .gold-glow-sm {
+    box-shadow: 0 0 10px var(--gold-dim);
+  }
+
+  input[type="range"].track-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    height: 18px;
+  }
+  input[type="range"].track-range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: var(--rim-2);
+    border-radius: 2px;
+  }
+  input[type="range"].track-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: -8px;
+    cursor: pointer;
+  }
+  input[type="range"].track-range::-moz-range-track {
+    height: 2px;
+    background: var(--rim-2);
+    border-radius: 2px;
+  }
+  input[type="range"].track-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+}
